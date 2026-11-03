@@ -1,0 +1,11 @@
+"Variable","Level","Observed.pct","Imputed.pct"
+"educ","Less than high school",12.4,0
+"educ","High school/GED",20.8,50
+"educ","Some college",30.5,0
+"educ","College graduate+",36.3,50
+"smoke","Never",58.5,14.3
+"smoke","Former",26.8,71.4
+"smoke","Current",14.7,14.3
+"alcohol","Never",8.5,18.9
+"alcohol","Not in past year",15.5,18.9
+"alcohol","Current",76,62.3

@@ -1,0 +1,11 @@
+"Predictors","Method","Accuracy","Sensitivity","Specificity","AUC","k"
+"Confounders only","Logistic",0.72,0.801,0.622,0.774,NA
+"Confounders only","LDA",0.72,0.8,0.624,0.775,NA
+"Confounders only","QDA",0.679,0.68,0.678,0.745,NA
+"Confounders only","NaiveBayes",0.679,0.693,0.662,0.752,NA
+"Confounders only","KNN",0.711,0.793,0.612,0.756,101
+"Confounders + 5 metals","Logistic",0.725,0.806,0.626,0.776,NA
+"Confounders + 5 metals","LDA",0.729,0.816,0.624,0.777,NA
+"Confounders + 5 metals","QDA",0.683,0.693,0.672,0.746,NA
+"Confounders + 5 metals","NaiveBayes",0.696,0.714,0.674,0.758,NA
+"Confounders + 5 metals","KNN",0.724,0.796,0.636,0.765,75

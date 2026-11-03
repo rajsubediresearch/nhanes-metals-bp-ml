@@ -1,0 +1,16 @@
+"Term","Selected.lambda.min","Selected.lambda.1se"
+"q_cadmium:age10",10,0
+"q_selenium:age10",10,0
+"q_manganese:age10",10,0
+"q_lead:female",10,0
+"q_cadmium:female",10,0
+"q_manganese:female",10,0
+"I(q_lead^2)",10,0
+"I(q_cadmium^2)",10,0
+"I(q_mercury^2)",10,0
+"I(q_selenium^2)",10,0
+"q_lead:age10",0,0
+"q_mercury:age10",0,0
+"q_mercury:female",0,0
+"q_selenium:female",0,0
+"I(q_manganese^2)",0,0
