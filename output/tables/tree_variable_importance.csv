@@ -1,0 +1,17 @@
+"Variable","RF.perm.IncMSE.pct","RF.rank","XGB.mean.abs.SHAP.mmHg","XGB.rank"
+"age",55.61,1,6.624,1
+"female",34.03,2,1.653,2
+"bmi",11.34,6,1.115,3
+"q_lead",12.83,4,0.998,4
+"race",8.65,9,0.932,5
+"pir",5.55,12,0.82,6
+"egfr",14.49,3,0.566,7
+"educ",6.06,11,0.558,8
+"diabetes",10.3,8,0.554,9
+"q_selenium",1.84,14,0.375,10
+"q_cadmium",11.92,5,0.336,11
+"alcohol",2.88,13,0.239,12
+"q_manganese",-0.45,16,0.171,13
+"ln_cotinine",11.1,7,0.159,14
+"q_mercury",1.69,15,0.143,15
+"smoke",7.07,10,0.011,16

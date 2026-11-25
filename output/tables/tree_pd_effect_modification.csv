@@ -1,0 +1,11 @@
+"Curve","Group","Model","IQR.effect.mmHg"
+"Lead","Men","Random forest",1.15
+"Lead","Men","XGBoost",1.35
+"Lead","Women","Random forest",2.37
+"Lead","Women","XGBoost",1.73
+"Cadmium","20-39","Random forest",0.8
+"Cadmium","20-39","XGBoost",0.6
+"Cadmium","40-59","Random forest",0.43
+"Cadmium","40-59","XGBoost",0.49
+"Cadmium","60+","Random forest",0.21
+"Cadmium","60+","XGBoost",0.38

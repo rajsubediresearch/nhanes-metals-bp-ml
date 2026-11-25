@@ -22,3 +22,6 @@ data/processed/*
 output/tables/superseded/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+
+# Local slide templates (not part of the analysis)
+ppt template/

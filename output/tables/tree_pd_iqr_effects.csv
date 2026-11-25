@@ -1,0 +1,6 @@
+"Metal","Linear.OLS","Random.forest","XGBoost","RF.range.P5.P95","XGB.range.P5.P95"
+"Lead",1.68,1.84,1.55,3.01,2.76
+"Cadmium",-0.13,0.41,0.46,1.34,1.46
+"Mercury",0.01,0.42,0.15,0.95,0.73
+"Selenium",0.53,0.61,0.43,1.45,2.34
+"Manganese",0.53,0.16,0.04,0.8,0.72
