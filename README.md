@@ -7,7 +7,9 @@ This project asks whether five metals measured in blood (lead, cadmium, mercury,
 - linear regression and subset selection (exhaustive, forward, backward)
 - ridge regression, the lasso and the elastic net
 - generalized additive models (GAMs)
-- classification: logistic regression, LDA, QDA, naive Bayes, KNN
+- tree ensembles: random forest and XGBoost, with SHAP values and partial dependence
+- a metal-mixture analysis with quantile g-computation
+- classification: logistic regression, LDA, QDA, naive Bayes, KNN, random forest, XGBoost
 - a survey-weighted sensitivity analysis using the NHANES complex design
 
 ## Key findings
@@ -20,8 +22,10 @@ This project asks whether five metals measured in blood (lead, cadmium, mercury,
 | Cadmium | No linear association, but a J-shaped curve in the GAM (edf 3.5; ΔAIC +18.5 if forced linear), and its curve varies with age |
 | Selenium | Associated with hypertension: weighted OR per IQR 1.14 (1.05, 1.25) |
 | Selection methods | Best subset (BIC) and lasso agree on lead², cadmium², selenium² and lead × sex |
-| Prediction | Metals add little: test R² for SBP 0.253 → 0.259–0.267; hypertension AUC +0.009 at most |
-| Classification | Logistic regression and LDA best (AUC ≈ 0.78); QDA, naive Bayes and KNN lower |
+| Tree ensembles | Random forest and XGBoost, told nothing about curves or interactions, recover the lead effect (IQR effect 1.55–1.84 mmHg), the cadmium J-shape, a steeper lead curve in women and a steeper cadmium curve in younger adults |
+| Metal mixture | All five metals up one quartile together: SBP +1.86 mmHg (0.92, 2.79), hypertension OR 1.22 (1.08, 1.38); driven mainly by lead; stronger in women (+2.44 vs +1.25) |
+| Prediction | Metals add little: cross-validated R² gain for SBP 0.003 (OLS) to 0.007 (random forest); hypertension AUC +0.012 at most |
+| Classification | Logistic regression, LDA and XGBoost best (AUC ≈ 0.78); QDA, naive Bayes, KNN and random forest lower |
 
 Full results: [`NHANES_metals_BP_report.md`](NHANES_metals_BP_report.md). Slides: `NHANES_metals_BP_presentation.pptx` (talking points in the speaker notes).
 
@@ -51,6 +55,8 @@ Full results: [`NHANES_metals_BP_report.md`](NHANES_metals_BP_report.md). Slides
 | `R/04_gam.R` | GAMs: curves, linearity checks, effect sizes, sex-specific curves, metal × age surfaces, robustness across imputations | `gam_*.csv`, `gam_*.png` |
 | `R/05_classification.R` | Odds ratios; logistic regression, LDA, QDA, naive Bayes, KNN; ROC curves | `classification_comparison.csv`, `roc_curves.png` |
 | `R/06_survey_weighted.R` | Survey-weighted descriptives and models (domain analysis) | `weighted_*.csv` |
+| `R/07_tree_ensembles.R` | Random forest and XGBoost for SBP and hypertension: tuning, test-set comparison with OLS/logistic, permutation importance and SHAP, partial dependence, lead × sex and cadmium × age patterns, repeated 5-fold CV of the metals' contribution | `tree_*.csv`, `tree_*.png` |
+| `R/08_mixtures.R` | Quantile g-computation: joint effect of the five metals on SBP and hypertension, metal weights, women and men separately, pooled over imputations | `mixture_qgcomp*.csv`, `mixture_qgcomp_*.png` |
 
 ## How to reproduce
 
@@ -59,12 +65,14 @@ git clone https://github.com/rajsubediresearch/nhanes-metals-bp-ml.git
 ```
 
 1. Open `NHANES_metals_BP_ML.Rproj` in RStudio or Positron. All paths are relative to the project folder.
-2. Run the scripts in order: `01`, `01b`, `02`, `03`, `04`, `05`, `06`. Restart R before each script, so that packages loaded by one script (e.g. `MASS` in script 05) don't mask functions in the next.
+2. Run the scripts in order: `01`, `01b`, `02`, `03`, `04`, `05`, `06`, `07`, `08`. Restart R before each script, so that packages loaded by one script (e.g. `MASS` in script 05) don't mask functions in the next.
 3. Script 01 downloads the data from CDC (about 11 MB) on first run; later runs reuse the files in `data/raw/`.
 
-Run times on a recent laptop: imputation about 4–5 minutes, GAMs about 2 minutes, everything else under a minute.
+Run times on a Mac mini (Apple silicon): imputation about 4–5 minutes, GAMs about 2 minutes, tree ensembles about 5 minutes, mixture analysis a few minutes, everything else under a minute.
 
-**Software:** R 4.6.1. Packages: `haven`, `dplyr`, `mice`, `leaps`, `glmnet`, `mgcv`, `MASS`, `e1071`, `class`, `survey`, `corrplot`. Each script installs any that are missing.
+Bayesian kernel machine regression (BKMR) was also tried for the mixture analysis but dropped: with n = 5,547 the MCMC took over five hours and its kernel variance parameter collapsed to zero. That attempt is not part of the repository.
+
+**Software:** R 4.6.1. Packages: `haven`, `dplyr`, `mice`, `leaps`, `glmnet`, `mgcv`, `MASS`, `e1071`, `class`, `survey`, `corrplot`, `randomForest`, `xgboost`, `qgcomp`. Each script installs any that are missing.
 
 ## Methods notes
 
@@ -73,6 +81,9 @@ Run times on a recent laptop: imputation about 4–5 minutes, GAMs about 2 minut
 - **Covariates.** Age, age², sex, race/Hispanic origin, education, income-to-poverty ratio, BMI, smoking, log serum cotinine, alcohol, diabetes, eGFR (CKD-EPI 2021, race-free).
 - **Missing data.** Covariates imputed with `mice` (10 imputations); course methods use imputation 1; main regression estimates are pooled with Rubin's rules; complete-case (n = 4,037) as sensitivity.
 - **Selection.** Confounders and metal main effects are always kept; only 15 extra terms (metal², metal × age, metal × sex) are selected or penalized.
+- **Prediction.** All scripts use the same 80/20 train/test split (seed 2026); tuning uses the training data only. Script 07 adds 5-fold cross-validation repeated three times to estimate the metals' contribution.
+- **Tree ensembles.** Given the covariates and metals only, with no squared or interaction terms. Shapes from partial dependence; importance from random-forest permutation and XGBoost SHAP values.
+- **Mixture.** Quantile g-computation (metals in quartiles); ψ = change when all five metals increase by one quartile together.
 - **Survey design.** Phlebotomy weights (WTPH2YR), PSUs and strata; design built on all 11,933 participants, then restricted to the analysis sample.
 
 ## Data source

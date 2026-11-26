@@ -8,11 +8,11 @@ date: "November 2026"
 
 **Background.** Lead and cadmium are established cardiovascular toxicants, but the shape of their associations with blood pressure, and whether these differ by sex and age, is less clear. Selenium, mercury and manganese have been studied far less.
 
-**Methods.** We analyzed 5,547 adults aged 20 years and older from the National Health and Nutrition Examination Survey (NHANES) August 2021–August 2023 with blood lead, cadmium, total mercury, selenium and manganese measurements. Systolic blood pressure (SBP) was corrected for antihypertensive treatment (+10 mmHg if treated). Missing covariates were multiply imputed. We compared adjusted linear regression, subset selection (exhaustive, forward, backward), ridge regression, the lasso and elastic net, generalized additive models (GAMs), and five classifiers of hypertension (logistic regression, LDA, QDA, naive Bayes, KNN). The main estimates were repeated with the NHANES survey design.
+**Methods.** We analyzed 5,547 adults aged 20 years and older from the National Health and Nutrition Examination Survey (NHANES) August 2021–August 2023 with blood lead, cadmium, total mercury, selenium and manganese measurements. Systolic blood pressure (SBP) was corrected for antihypertensive treatment (+10 mmHg if treated). Missing covariates were multiply imputed. We compared adjusted linear regression, subset selection (exhaustive, forward, backward), ridge regression, the lasso and elastic net, generalized additive models (GAMs), tree ensembles (random forest, XGBoost), quantile g-computation for the five metals as a mixture, and seven classifiers of hypertension (logistic regression, LDA, QDA, naive Bayes, KNN, random forest, XGBoost). The main estimates were repeated with the NHANES survey design.
 
-**Results.** An interquartile-range (IQR) increase in blood lead (0.49 to 1.18 µg/dL) was associated with 1.73 mmHg higher SBP (95% CI 0.99, 2.47; survey-weighted 1.83, 1.01 to 2.66). The association was concentrated in women (weighted 3.21 mmHg, 2.26 to 4.16) and absent in men (0.51 mmHg, −0.78 to 1.80; difference p = 0.002). Cadmium had no linear association but a clearly non-linear, J-shaped relationship (GAM effective degrees of freedom 3.5; ΔAIC +18.5 when forced linear), and its curve varied with age. Subset selection and the lasso consistently selected the same additional terms: squared lead, cadmium and selenium, and lead × sex. Metals added little to the prediction of SBP (test R² 0.253 → 0.259–0.267) or hypertension (test AUC change ≤ 0.009); linear classifiers (logistic regression, LDA; AUC 0.78) outperformed QDA, naive Bayes and KNN. Selenium was associated with higher odds of hypertension (weighted OR per IQR 1.14, 1.05 to 1.25).
+**Results.** An interquartile-range (IQR) increase in blood lead (0.49 to 1.18 µg/dL) was associated with 1.73 mmHg higher SBP (95% CI 0.99, 2.47; survey-weighted 1.83, 1.01 to 2.66). The association was concentrated in women (weighted 3.21 mmHg, 2.26 to 4.16) and absent in men (0.51 mmHg, −0.78 to 1.80; difference p = 0.002). Cadmium had no linear association but a clearly non-linear, J-shaped relationship (GAM effective degrees of freedom 3.5; ΔAIC +18.5 when forced linear), and its curve varied with age. Subset selection and the lasso consistently selected the same additional terms: squared lead, cadmium and selenium, and lead × sex. Random forest and XGBoost, given no information about curves or interactions, recovered the same patterns: a lead effect of similar size (partial-dependence IQR effect 1.55–1.84 mmHg), a J-shaped cadmium curve, a steeper lead curve in women and a steeper cadmium curve in younger adults. Increasing all five metals together by one quartile was associated with 1.86 mmHg higher SBP (0.92, 2.79) and higher odds of hypertension (OR 1.22, 1.08 to 1.38), driven mainly by lead and stronger in women (2.44 vs 1.25 mmHg). Metals added little to the prediction of SBP (cross-validated R² gain 0.003–0.007 across linear regression, random forest and XGBoost) or hypertension (test AUC change ≤ 0.012); logistic regression, LDA and XGBoost classified best (AUC 0.78). Selenium was associated with higher odds of hypertension (weighted OR per IQR 1.14, 1.05 to 1.25).
 
-**Conclusions.** Blood lead is associated with higher SBP in US women at current, low exposure levels, and cadmium's association is non-linear, which a linear model misses. Flexible and penalized methods identified these patterns consistently, while confirming that metals are weak predictors of blood pressure at the individual level.
+**Conclusions.** Blood lead is associated with higher SBP in US women at current, low exposure levels, and cadmium's association is non-linear, which a linear model misses. Penalized regression, GAMs and tree ensembles identified these patterns consistently, the five metals together had a modest joint association with SBP driven by lead, and metals were weak predictors of blood pressure at the individual level.
 
 # 1. Introduction
 
@@ -20,9 +20,9 @@ Hypertension affects nearly half of US adults and is a leading modifiable risk f
 
 Three questions remain open. First, most analyses assume a linear dose–response on the log scale, which can miss thresholds or curvature. Second, associations may differ by sex and age; lead, for example, is stored in bone and can be released during physiological changes such as menopause. Third, metals are measured together, and the relevant model, including which non-linear terms and interactions matter, is not known in advance.
 
-Statistical learning methods are well suited to these questions [2]. Subset selection and penalized regression can choose among many candidate terms; GAMs estimate dose–response curves without assuming their shape; and classification methods test whether metals improve the identification of people with hypertension. The August 2021–August 2023 NHANES cycle, the first after the COVID-19 pandemic, provides current national data with blood measurements of five metals.
+Statistical learning methods are well suited to these questions [2]. Subset selection and penalized regression can choose among many candidate terms; GAMs estimate dose–response curves without assuming their shape; tree ensembles such as random forests and boosting learn non-linearity and interactions without any terms being specified; mixture methods such as quantile g-computation estimate the joint effect of correlated co-exposures; and classification methods test whether metals improve the identification of people with hypertension. The August 2021–August 2023 NHANES cycle, the first after the COVID-19 pandemic, provides current national data with blood measurements of five metals.
 
-**Aims.** Using NHANES 2021–2023, we (1) estimated adjusted associations of five blood metals with SBP and hypertension; (2) used subset selection and penalized regression to identify non-linear and interaction terms; (3) characterized dose–response shapes and their variation by sex and age with GAMs; (4) compared classifiers of hypertension with and without metals; and (5) checked the main results under the NHANES complex survey design.
+**Aims.** Using NHANES 2021–2023, we (1) estimated adjusted associations of five blood metals with SBP and hypertension; (2) used subset selection and penalized regression to identify non-linear and interaction terms; (3) characterized dose–response shapes and their variation by sex and age with GAMs; (4) checked these shapes and interactions with tree ensembles that were not told about them; (5) estimated the joint association of the five metals as a mixture; (6) compared prediction and classification with and without metals; and (7) checked the main results under the NHANES complex survey design.
 
 # 2. Methods
 
@@ -77,9 +77,13 @@ The statistical learning methods were applied to the first completed dataset. Th
 
 **Classification.** Hypertension (130/80) was classified with logistic regression, linear discriminant analysis (LDA), quadratic discriminant analysis (QDA), naive Bayes and K-nearest neighbors (KNN) on the same 80/20 split. For KNN, predictors were standardized using training-set means and SDs, and k was chosen by 10-fold cross-validation. Each method was fitted with covariates only and with covariates plus metals, and compared by test accuracy, sensitivity, specificity and area under the ROC curve (AUC). Adjusted odds ratios were estimated by logistic regression pooled over the imputations.
 
+**Tree ensembles.** Random forests [11] (`randomForest`, 500 trees) and gradient boosting with XGBoost [12] were fitted for SBP and for hypertension, with the same covariates and the five metals (IQR-scaled log values), and with covariates only. No non-linear or interaction terms were supplied. On the training set, the random-forest `mtry` was chosen by out-of-bag error and the XGBoost tree depth (1–4) and number of trees by 5-fold cross-validation with early stopping (learning rate 0.02, row and column subsampling 0.8). Models were evaluated on the same 80/20 split as above. Variable importance was measured by random-forest permutation importance and by the mean absolute SHAP value from XGBoost [13]. The shape of each metal's association was estimated by partial dependence [14] over the 5th–95th percentile, and its size by the partial-dependence difference between the 75th and 25th percentiles (comparable to Table 4). Effect modification was examined, without specifying it, by partial dependence of lead with sex set to female or male, and of cadmium within age groups (20–39, 40–59, 60+). Finally, the contribution of the metals to prediction was estimated by 5-fold cross-validation repeated three times, with the tuning parameters fixed.
+
+**Mixture analysis.** The joint association of the five metals was estimated with quantile g-computation [15] (`qgcomp`): each metal is converted to quartiles, and the mixture effect ψ is the change in the outcome when all five metals increase by one quartile at the same time, adjusted for the same covariates. ψ was estimated for SBP and for hypertension (as an odds ratio), in imputation 1 and pooled over the 10 imputations with Rubin's rules, and separately in women and men. Each metal's contribution is reported as its coefficient per quartile and its weight within the positive or negative direction. A bootstrap model (200 resamples) with a quadratic term was used to check whether the joint dose–response was linear. Bayesian kernel machine regression [16] was also attempted, but with n = 5,547 its MCMC took over five hours and the kernel variance parameter repeatedly collapsed to zero; it is therefore not reported.
+
 **Survey-weighted analysis.** The main linear and logistic models, and the lead × sex interaction, were refitted with the `survey` package [10] using the phlebotomy weights (WTPH2YR), masked variance units (SDMVPSU) and strata (SDMVSTRA). The design was built on all NHANES 2021–2023 participants and then restricted to the analysis sample (domain analysis). With 30 PSUs in 15 strata, inference used 15 design degrees of freedom.
 
-**Software.** All analyses used R 4.6.1 with the packages haven, dplyr, mice, leaps, glmnet, mgcv, MASS, e1071, class, survey and corrplot. The analysis is organized as seven scripts (Appendix B).
+**Software.** All analyses used R 4.6.1 with the packages haven, dplyr, mice, leaps, glmnet, mgcv, MASS, e1071, class, survey, corrplot, randomForest, xgboost and qgcomp. The analysis is organized as nine scripts (Appendix B).
 
 # 3. Results
 
@@ -317,6 +321,87 @@ In the weighted model with a lead × sex interaction, the association was confin
 | Women | **3.21 (2.26, 4.16)** | <0.001 |
 | Difference (women − men) | 2.70 (1.18, 4.21) | 0.002 |
 
+## 3.8 Tree ensembles
+
+**Prediction.** On the test set, the random forest with metals had the highest R² for SBP (0.275), followed by XGBoost (0.270) and linear regression (0.259) (Table 13). Over repeated cross-validation, however, the metals added little to any model: R² increased by 0.003 for linear regression, 0.007 for the random forest and 0.004 for XGBoost (Table 14). For hypertension, XGBoost (test AUC 0.778) matched logistic regression and LDA, while the random forest was lower (0.768); metals changed the AUC of logistic regression and XGBoost by less than 0.001 in cross-validation and that of the random forest by 0.010, from a lower baseline.
+
+**Table 13. Test-set prediction of SBP by tree ensembles (same 20% held-out data as Table 6).**
+
+| Model | Predictors | Tuning | Test MSE | Test RMSE (mmHg) | Test R² |
+|---|---|---|---:|---:|---:|
+| OLS | Covariates | – | 307.1 | 17.52 | 0.253 |
+| OLS | + 5 metals | – | 304.5 | 17.45 | 0.259 |
+| Random forest | Covariates | mtry = 2, 500 trees | 306.7 | 17.51 | 0.254 |
+| Random forest | + 5 metals | mtry = 4, 500 trees | 298.2 | 17.27 | **0.275** |
+| XGBoost | Covariates | depth 3, 314 trees | 303.0 | 17.41 | 0.263 |
+| XGBoost | + 5 metals | depth 3, 285 trees | 300.1 | 17.32 | 0.270 |
+
+**Table 14. Contribution of the metals to prediction: 5-fold cross-validation repeated 3 times (15 folds).**
+
+| Outcome | Model | Without metals | With metals | Gain, mean (SD) | Folds improved |
+|---|---|---:|---:|---|---:|
+| SBP (R²) | OLS | 0.231 | 0.234 | 0.003 (0.003) | 13/15 |
+| SBP (R²) | Random forest | 0.237 | 0.244 | 0.007 (0.006) | 14/15 |
+| SBP (R²) | XGBoost | 0.246 | 0.250 | 0.004 (0.006) | 10/15 |
+| Hypertension (AUC) | Logistic regression | 0.771 | 0.771 | −0.000 (0.002) | 6/15 |
+| Hypertension (AUC) | Random forest | 0.751 | 0.761 | 0.010 (0.004) | 15/15 |
+| Hypertension (AUC) | XGBoost | 0.769 | 0.769 | 0.000 (0.002) | 6/15 |
+
+**Importance.** Age and sex were the most important predictors of SBP in both models. Lead was the most important metal and ranked 4th of 16 predictors in both: behind age, sex and eGFR in the random forest, and behind age, sex and BMI in XGBoost (mean |SHAP| 1.0 mmHg). Cadmium ranked 5th in the random forest but 11th in XGBoost; mercury, selenium and manganese ranked low in both (Figure 12).
+
+**Shapes.** The partial-dependence curves learned by the trees agreed with the GAMs (Figure 13; Table 15). For lead, the IQR effect was close to the linear estimate (random forest 1.84, XGBoost 1.55, linear 1.68 mmHg), but both models showed a threshold-like shape: SBP was flat below about 0.8 µg/dL and rose above it. For cadmium, both models found a J-shaped curve, flat and then rising above about 0.4 µg/L (IQR effect 0.41 and 0.46 mmHg), which the linear model missed (−0.13). Mercury and manganese curves were nearly flat. For selenium, XGBoost showed lower SBP at the lowest selenium concentrations.
+
+**Table 15. Partial-dependence effect of each metal on SBP (mmHg): 75th vs 25th percentile, and total range over the 5th–95th percentile.**
+
+| Metal | OLS (training set) | Random forest | XGBoost | Range P5–P95, random forest | Range P5–P95, XGBoost |
+|---|---:|---:|---:|---:|---:|
+| Lead | 1.68 | 1.84 | 1.55 | 3.01 | 2.76 |
+| Cadmium | −0.13 | 0.41 | 0.46 | 1.34 | 1.46 |
+| Mercury | 0.01 | 0.42 | 0.15 | 0.95 | 0.73 |
+| Selenium | 0.53 | 0.61 | 0.43 | 1.45 | 2.34 |
+| Manganese | 0.53 | 0.16 | 0.04 | 0.80 | 0.72 |
+
+**Effect modification.** Without any interaction being specified, both models learned a steeper lead curve in women than in men (IQR effect: random forest 2.37 vs 1.15 mmHg; XGBoost 1.73 vs 1.35), and the random forest a steeper cadmium curve in younger than in older adults (0.80 at 20–39 years vs 0.21 at 60+; XGBoost 0.60 vs 0.38) (Figure 14). The sex difference was smaller in XGBoost than in the survey-weighted regression (Table 12), so the tree results are best read as consistent support for, rather than an independent estimate of, the lead × sex interaction.
+
+![**Figure 12.** Variable importance for SBP: random-forest permutation importance (left), XGBoost mean |SHAP| on the test set (centre), and SHAP values for lead by sex (right). Metals in red.](output/figures/tree_importance_shap.png){width=6.5in}
+
+![**Figure 13.** Partial dependence of SBP on each metal (5th–95th percentile): XGBoost (blue), random forest (green) and the linear model (dashed), centred at the median.](output/figures/tree_pd_metals.png){width=6.5in}
+
+![**Figure 14.** Partial dependence of SBP on lead by sex (top) and on cadmium by age group (bottom), XGBoost (left) and random forest (right).](output/figures/tree_pd_effect_modification.png){width=6.5in}
+
+## 3.9 Metal mixture
+
+Increasing all five metals together by one quartile was associated with **1.86 mmHg higher SBP** (95% CI 0.92, 2.79; p < 0.001, pooled over the 10 imputations) and with higher odds of hypertension (OR 1.22, 1.08 to 1.38) (Table 16). The joint association was stronger in women (2.44 mmHg, 1.19 to 3.70) than in men (1.25, −0.12 to 2.63). The joint dose–response was close to linear across the quartiles (Figure 15).
+
+**Table 16. Quantile g-computation: change per one-quartile increase in all five metals together.**
+
+| Outcome | Sample | n | Estimate (95% CI) | p |
+|---|---|---:|---|---:|
+| SBP, mmHg | All (imputation 1) | 5,547 | 1.86 (0.93, 2.80) | <0.001 |
+| SBP, mmHg | All (pooled, 10 imputations) | 5,547 | **1.86 (0.92, 2.79)** | <0.001 |
+| SBP, mmHg | Women | 3,029 | 2.44 (1.19, 3.70) | <0.001 |
+| SBP, mmHg | Men | 2,518 | 1.25 (−0.12, 2.63) | 0.074 |
+| Hypertension, OR | All (imputation 1) | 5,547 | 1.22 (1.08, 1.38) | 0.002 |
+| Hypertension, OR | All (pooled, 10 imputations) | 5,547 | **1.22 (1.08, 1.38)** | 0.002 |
+
+Lead carried about half of the positive weight (0.48), followed by selenium (0.26) and manganese (0.18); cadmium had a small negative coefficient, consistent with its J-shaped rather than linear association (Table 17; Figure 16). In women, selenium and lead contributed about equally; in men, manganese and lead were the main contributors.
+
+**Table 17. Contribution of each metal to the mixture effect on SBP (coefficient per quartile, mmHg, and weight within its direction).**
+
+| Metal | All: β (weight) | Women: β (weight) | Men: β (weight) |
+|---|---|---|---|
+| Lead | 0.95 (0.48) | 0.80 (0.33) | 0.73 (0.46) |
+| Cadmium | −0.10 (1.00, negative) | 0.13 (0.06) | −0.30 (0.88, negative) |
+| Mercury | 0.15 (0.08) | 0.20 (0.08) | −0.04 (0.12, negative) |
+| Selenium | 0.51 (0.26) | 0.86 (0.35) | 0.00 (0.00) |
+| Manganese | 0.35 (0.18) | 0.45 (0.19) | 0.85 (0.54) |
+
+*Weights sum to 1 within the positive and within the negative direction.*
+
+![**Figure 15.** Quantile g-computation: mean SBP by joint quartile of the five metals with pointwise 95% CI (bootstrap model with a quadratic term).](output/figures/mixture_qgcomp_dose_response.png){width=4.5in}
+
+![**Figure 16.** Coefficient of each metal (SBP change per quartile) in the mixture model: all participants, women and men; ψ is the overall mixture effect.](output/figures/mixture_qgcomp_weights.png){width=6.5in}
+
 # 4. Discussion
 
 ## 4.1 Main findings
@@ -326,6 +411,8 @@ In a nationally representative sample of US adults with low, current-era exposur
 Cadmium, null in the linear model, had a clearly non-linear, J-shaped association with SBP, rising only above roughly 0.3 µg/L, and its curve changed with age. This illustrates a substantive point: a linear model would have led to the conclusion that cadmium is unrelated to blood pressure.
 
 Selenium was associated with higher odds of hypertension, robustly across definitions and under survey weighting, with an inverted-U relationship with SBP. Mercury showed no association, and the manganese associations were not robust.
+
+Tree ensembles, which were given no information about curves or interactions, found the same structure: a lead effect of similar size with a threshold-like rise above about 0.8 µg/dL, a J-shaped cadmium curve, a steeper lead curve in women and a steeper cadmium curve in younger adults. Considered as a mixture, the five metals together were associated with 1.86 mmHg higher SBP per joint quartile, somewhat more than lead alone, with lead carrying about half of the weight.
 
 ## 4.2 Interpretation
 
@@ -337,8 +424,10 @@ Lead was associated with continuous SBP but not with hypertension as a binary ou
 
 - **Subset selection and the lasso agreed.** All selection approaches (exhaustive, forward and backward search; lasso; elastic net) identified the same core terms (squared lead, cadmium and selenium, and lead × sex), and the lasso selection was identical in all 10 imputations. Agreement across methods with different assumptions increases confidence that these are real features rather than artefacts of one method. The `lambda.1se` result, which retained none of these terms, is a useful caution that the individual effects are modest.
 - **GAMs made the non-linearity visible.** The quadratic terms chosen by the selection methods flagged curvature; the GAMs showed its actual shape (the J-shape for cadmium, the inverted U for selenium) and located effect modification (sex for lead, age for cadmium).
-- **Prediction and association are different questions.** Metals improved the prediction of SBP and the classification of hypertension only marginally (test R² +0.006 to +0.014; AUC ≤ +0.009). This is expected: environmental exposures shift population distributions of blood pressure by small amounts, while individual blood pressure is dominated by age, BMI and other factors. A small predictive contribution is consistent with a meaningful population-level association.
-- **Simple models classified best.** Logistic regression and LDA outperformed more flexible classifiers, illustrating the bias–variance trade-off: the extra flexibility of QDA and KNN did not pay off for an approximately linear boundary.
+- **Tree ensembles confirmed the structure without being told.** Random forest and XGBoost were not given any squared or interaction terms, yet their partial-dependence curves reproduced the GAM shapes and the effect modification by sex (lead) and age (cadmium). Agreement between a model that pre-specifies terms and one that learns them reduces the chance that these features are artefacts of model choice.
+- **The mixture model put the metals together.** Quantile g-computation showed a joint association slightly larger than lead alone, dominated by lead, with selenium and manganese contributing smaller positive effects. Because it assumes a linear effect of each metal's quartile, it does not capture cadmium's J-shape, which is better described by the GAM and tree models.
+- **Prediction and association are different questions.** Metals improved the prediction of SBP and the classification of hypertension only marginally (test R² +0.006 to +0.021 on a single split; cross-validated R² +0.003 to +0.007; AUC ≤ +0.012). Even the most flexible models gained little from the metals. This is expected: environmental exposures shift population distributions of blood pressure by small amounts, while individual blood pressure is dominated by age, BMI and other factors. A small predictive contribution is consistent with a meaningful population-level association.
+- **Simple models classified best.** Logistic regression and LDA matched XGBoost and outperformed QDA, naive Bayes, KNN and the random forest, illustrating the bias–variance trade-off: extra flexibility did not pay off for an approximately linear boundary.
 
 ## 4.4 Strengths and limitations
 
@@ -351,16 +440,17 @@ Limitations:
 3. **Treatment correction.** The +10 mmHg correction is an approximation of the true treatment effect, which varies between people and drug classes.
 4. **Residual confounding.** Diet (e.g. fish intake, which affects mercury and selenium), occupation and other environmental exposures were not measured.
 5. **Multiple comparisons.** Many terms and models were examined; borderline findings (manganese, the selenium curve) should be interpreted cautiously.
-6. **Survey design.** The statistical learning methods were applied without survey weights. The main estimates were confirmed with weights, but the weighted analyses have only 15 design degrees of freedom.
+6. **Survey design.** The statistical learning methods, including the tree ensembles and the mixture model, were applied without survey weights. The main estimates were confirmed with weights, but the weighted analyses have only 15 design degrees of freedom.
 7. **Values below the LOD.** For mercury (18%) these were imputed by NCHS as LOD/√2, which may distort the lower end of its curve.
+8. **Mixture methods.** Quantile g-computation assumes each metal acts linearly across quartiles, which does not suit cadmium's J-shape. Bayesian kernel machine regression, which relaxes this, did not converge in a reasonable time at this sample size.
 
 ## 4.5 Future work
 
-Planned extensions include joint mixture models (quantile g-computation or Bayesian kernel machine regression) to estimate the effect of the metals together; sex-stratified models; diastolic blood pressure as a second outcome; sensitivity analyses excluding cadmium values below the LOD; and pooling the 2021–2023 cycle with earlier NHANES cycles for greater power.
+Planned extensions include sex-stratified models with menopause status, to test the bone-lead explanation; diastolic blood pressure as a second outcome; sensitivity analyses excluding cadmium values below the LOD; survey-weighted versions of the tree ensembles; non-linear mixture models (e.g. BKMR on a subsample or with tuned priors); and pooling the 2021–2023 cycle with earlier NHANES cycles for greater power.
 
 # 5. Conclusions
 
-Among US adults in 2021–2023, higher blood lead was associated with higher systolic blood pressure, mainly in women, at exposure levels well below historical ones. Cadmium had a non-linear association that a linear model failed to detect, and selenium was associated with hypertension. Statistical learning methods were most valuable not for prediction, where metals added little, but for identifying, consistently across methods, the non-linear and sex-specific structure of these associations.
+Among US adults in 2021–2023, higher blood lead was associated with higher systolic blood pressure, mainly in women, at exposure levels well below historical ones. Cadmium had a non-linear association that a linear model failed to detect, and selenium was associated with hypertension. Together, the five metals had a modest joint association with SBP, driven mainly by lead. Statistical learning methods were most valuable not for prediction, where metals added little even to flexible tree ensembles, but for identifying, consistently across selection methods, GAMs and tree ensembles, the non-linear and sex-specific structure of these associations.
 
 # Code and data availability
 
@@ -378,6 +468,12 @@ All analysis code, result tables and figures are available at https://github.com
 8. Friedman J, Hastie T, Tibshirani R. Regularization paths for generalized linear models via coordinate descent. *Journal of Statistical Software*. 2010;33(1):1–22.
 9. Wood SN. *Generalized Additive Models: An Introduction with R*. 2nd ed. Chapman and Hall/CRC; 2017.
 10. Lumley T. Analysis of complex survey samples. *Journal of Statistical Software*. 2004;9(1):1–19.
+11. Breiman L. Random forests. *Machine Learning*. 2001;45(1):5–32.
+12. Chen T, Guestrin C. XGBoost: a scalable tree boosting system. In: *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*. 2016:785–794.
+13. Lundberg SM, Lee SI. A unified approach to interpreting model predictions. In: *Advances in Neural Information Processing Systems 30*. 2017:4765–4774.
+14. Friedman JH. Greedy function approximation: a gradient boosting machine. *Annals of Statistics*. 2001;29(5):1189–1232.
+15. Keil AP, Buckley JP, O'Brien KM, Ferguson KK, Zhao S, White AJ. A quantile-based g-computation approach to addressing the effects of exposure mixtures. *Environmental Health Perspectives*. 2020;128(4):047004.
+16. Bobb JF, Valeri L, Claus Henn B, et al. Bayesian kernel machine regression for estimating the health effects of multi-pollutant mixtures. *Biostatistics*. 2015;16(3):493–508.
 
 # Appendix A. Supplementary tables and figures
 
@@ -435,6 +531,8 @@ All analysis code, result tables and figures are available at https://github.com
 
 ![**Figure A3.** KNN: 10-fold cross-validation error by number of neighbours (covariates + metals).](output/figures/knn_cv_error.png){width=4.5in}
 
+![**Figure A4.** Tuning of the tree ensembles for SBP: random-forest out-of-bag MSE by `mtry` (left) and XGBoost cross-validated RMSE by maximum tree depth (right), with and without metals.](output/figures/tree_tuning.png){width=6in}
+
 # Appendix B. Analysis code
 
 Repository: https://github.com/rajsubediresearch/nhanes-metals-bp-ml
@@ -450,3 +548,5 @@ All scripts are in the `R/` folder and are run in order from the project folder 
 | `04_gam.R` | Generalized additive models: curves, linearity, sex and age interactions |
 | `05_classification.R` | Logistic regression, LDA, QDA, naive Bayes, KNN; odds ratios |
 | `06_survey_weighted.R` | Survey-weighted sensitivity analysis |
+| `07_tree_ensembles.R` | Random forest and XGBoost: prediction, variable importance (SHAP), partial dependence, effect modification, repeated cross-validation |
+| `08_mixtures.R` | Quantile g-computation: joint effect of the five metals, weights, sex-stratified, pooled over imputations |
