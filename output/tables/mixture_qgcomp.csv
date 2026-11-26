@@ -1,0 +1,7 @@
+"Outcome","Sample","n","Estimate","p.value"
+"SBP (mmHg per quartile)","All (imputation 1)",5547,"1.86 (0.93, 2.80)",9.58e-05
+"SBP (mmHg per quartile)","All (pooled, 10 imputations)",5547,"1.86 (0.92, 2.79)",0.000101
+"SBP (mmHg per quartile)","Women",3029,"2.44 (1.19, 3.70)",0.000137
+"SBP (mmHg per quartile)","Men",2518,"1.25 (-0.12, 2.63)",0.0741
+"Hypertension (OR per quartile)","All (imputation 1)",5547,"1.219 (1.077, 1.381)",0.0018
+"Hypertension (OR per quartile)","All (pooled, 10 imputations)",5547,"1.219 (1.076, 1.381)",0.00187

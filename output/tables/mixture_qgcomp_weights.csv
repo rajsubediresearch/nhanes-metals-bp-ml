@@ -1,0 +1,16 @@
+"Sample","Metal","Beta.per.quartile","Direction","Weight.within.direction"
+"All","Lead",0.949,"positive",0.483
+"All","Cadmium",-0.101,"negative",1
+"All","Mercury",0.152,"positive",0.077
+"All","Selenium",0.508,"positive",0.259
+"All","Manganese",0.354,"positive",0.18
+"Women","Lead",0.804,"positive",0.329
+"Women","Cadmium",0.134,"positive",0.055
+"Women","Mercury",0.2,"positive",0.082
+"Women","Selenium",0.855,"positive",0.35
+"Women","Manganese",0.451,"positive",0.185
+"Men","Lead",0.733,"positive",0.461
+"Men","Cadmium",-0.297,"negative",0.881
+"Men","Mercury",-0.04,"negative",0.119
+"Men","Selenium",0.004,"positive",0.002
+"Men","Manganese",0.854,"positive",0.537

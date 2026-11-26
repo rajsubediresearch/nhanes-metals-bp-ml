@@ -25,3 +25,6 @@ output/tables/superseded/
 
 # Local slide templates (not part of the analysis)
 ppt template/
+
+# Dropped analyses kept locally (BKMR attempt)
+archive/
