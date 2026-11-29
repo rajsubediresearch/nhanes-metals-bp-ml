@@ -1,0 +1,9 @@
+Model,Test.MSE,Test.RMSE,Test.R2
+OLS: confounders only,308.06,17.552,0.202
+OLS: + 5 metals,306.911,17.519,0.205
+OLS: + 5 metals + all 15 extra terms,305.155,17.469,0.21
+"Best subset (BIC, 5 metals + 2 extra terms)",305.327,17.474,0.209
+Ridge (lambda.min),304.965,17.463,0.21
+Lasso (lambda.min),304.645,17.454,0.211
+Lasso (lambda.1se),306.911,17.519,0.205
+Elastic net (alpha = 0.6),304.678,17.455,0.211

@@ -1,0 +1,7 @@
+Model,Predictors,Tuning,Test.MSE,Test.RMSE,Test.R2
+OLS,Confounders only,,308.06,17.552,0.202
+Random forest,Confounders only,"mtry = 6, 500 trees",299.33,17.301,0.225
+XGBoost,Confounders only,"depth = 2, 355 trees, eta = 0.02",300.16,17.325,0.223
+OLS,Confounders + 5 metals,,306.91,17.519,0.205
+Random forest,Confounders + 5 metals,"mtry = 11, 500 trees",302.97,17.406,0.215
+XGBoost,Confounders + 5 metals,"depth = 2, 447 trees, eta = 0.02",298.49,17.277,0.227

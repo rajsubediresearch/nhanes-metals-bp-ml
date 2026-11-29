@@ -1,0 +1,11 @@
+Curve,Group,Model,IQR.effect.mmHg
+Lead,Men,Random forest,1.68
+Lead,Women,Random forest,2.42
+Lead,Men,XGBoost,2.009999990463257
+Lead,Women,XGBoost,2.0799999237060547
+Cadmium,20-39,Random forest,0.98
+Cadmium,40-59,Random forest,0.38
+Cadmium,60+,Random forest,0.9
+Cadmium,20-39,XGBoost,1.090000033378601
+Cadmium,40-59,XGBoost,1.0399999618530273
+Cadmium,60+,XGBoost,1.1799999475479126

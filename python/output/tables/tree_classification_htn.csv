@@ -1,0 +1,7 @@
+Model,Predictors,Accuracy,Sensitivity,Specificity,AUC
+Logistic,Confounders only,0.711,0.791,0.607,0.768
+Random forest,Confounders only,0.707,0.781,0.609,0.747
+XGBoost,Confounders only,0.707,0.8,0.584,0.766
+Logistic,Confounders + 5 metals,0.711,0.786,0.613,0.768
+Random forest,Confounders + 5 metals,0.712,0.805,0.59,0.753
+XGBoost,Confounders + 5 metals,0.706,0.805,0.575,0.765

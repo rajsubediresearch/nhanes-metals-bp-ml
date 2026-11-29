@@ -1,0 +1,16 @@
+Sample,Metal,Beta.per.quartile,Direction,Weight.within.direction
+All,Lead,0.97,positive,0.491
+All,Cadmium,-0.098,negative,1.0
+All,Mercury,0.169,positive,0.085
+All,Selenium,0.514,positive,0.26
+All,Manganese,0.324,positive,0.164
+Women,Lead,0.814,positive,0.331
+Women,Cadmium,0.127,positive,0.052
+Women,Mercury,0.229,positive,0.093
+Women,Selenium,0.862,positive,0.35
+Women,Manganese,0.429,positive,0.174
+Men,Lead,0.737,positive,0.463
+Men,Cadmium,-0.319,negative,0.853
+Men,Mercury,-0.048,negative,0.129
+Men,Selenium,-0.007,negative,0.018
+Men,Manganese,0.856,positive,0.537

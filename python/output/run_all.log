@@ -1,0 +1,527 @@
+
+=========== 21:24:39  START  01_download_merge.py ===========
+Downloading DEMO_L (Demographics and survey design)
+Downloading PBCD_L (Blood lead, cadmium, total mercury, selenium, manganese)
+Downloading BPXO_L (Blood pressure, oscillometric measurements)
+Downloading BPQ_L (Blood pressure questionnaire (diagnosis, medication))
+Downloading BMX_L (Body measures (BMI))
+Downloading SMQ_L (Smoking, cigarette use)
+Downloading ALQ_L (Alcohol use)
+Downloading COT_L (Serum cotinine)
+Downloading DIQ_L (Diabetes questionnaire)
+Downloading BIOPRO_L (Standard biochemistry profile (serum creatinine))
+{'DEMO_L': 11933, 'PBCD_L': 8727, 'BPXO_L': 7801, 'BPQ_L': 8501, 'BMX_L': 8860, 'SMQ_L': 9015, 'ALQ_L': 6337, 'COT_L': 8493, 'DIQ_L': 11744, 'BIOPRO_L': 7199}
+participants: 11933
+                             Step     N  Excluded
+      All participants, 2021-2023 11933       NaN
+           Aged 20 years or older  7809    4124.0
+                     Not pregnant  7768      41.0
+      All 5 blood metals measured  5733    2035.0
+Systolic BP and medication status  5547     186.0
+              Complete covariates  4037    1510.0
+pre-imputation sample: 5547
+age           0
+sex           0
+race          0
+educ          2
+pir         703
+bmi          49
+smoke         7
+cotinine    235
+alcohol     657
+diabetes      0
+egfr        311
+dtype: int64
+           sbp  sbp_adj     lead  ...      age      bmi     egfr
+count  4037.00  4037.00  4037.00  ...  4037.00  4037.00  4037.00
+mean    122.36   125.41     0.98  ...    54.11    29.72    90.86
+std      16.80    18.53     1.20  ...    16.73     6.98    20.44
+min      70.00    80.00     0.09  ...    20.00    15.20     7.53
+25%     110.67   112.00     0.48  ...    40.00    24.80    77.60
+50%     120.33   123.00     0.74  ...    58.00    28.50    93.22
+75%     132.00   136.33     1.15  ...    68.00    33.50   105.07
+max     215.00   216.67    48.07  ...    80.00    68.90   143.35
+
+[8 rows x 10 columns]
+=========== DONE  01_download_merge.py  in 0 min 5 s ===========
+
+=========== 21:24:44  START  01b_impute.py ===========
+Variable  N.missing  Pct.missing
+     age          0          0.0
+     sex          0          0.0
+    race          0          0.0
+    educ          2          0.0
+     pir        703         12.7
+     bmi         49          0.9
+   smoke          7          0.1
+cotinine        235          4.2
+ alcohol        657         11.8
+diabetes          0          0.0
+    egfr        311          5.6
+imputing: ['educ', 'pir', 'bmi', 'smoke', 'alcohol', 'egfr', 'ln_cotinine']
+imputation 1 done
+imputation 2 done
+imputation 3 done
+imputation 4 done
+imputation 5 done
+imputation 6 done
+imputation 7 done
+imputation 8 done
+imputation 9 done
+imputation 10 done
+Variable                 Level  Observed.pct  Imputed.pct
+    educ Less than high school          12.4          0.0
+    educ       High school/GED          20.8         50.0
+    educ          Some college          30.5          0.0
+    educ     College graduate+          36.3         50.0
+   smoke                 Never          58.5         57.1
+   smoke                Former          26.8         14.3
+   smoke               Current          14.7         28.6
+ alcohol                 Never           8.5         15.8
+ alcohol      Not in past year          15.5         16.0
+ alcohol               Current          76.0         68.2
+missing after imputation: 0
+           pir      bmi  cotinine     egfr
+count  5547.00  5547.00   5547.00  5547.00
+mean      2.95    29.72     51.09    90.72
+std       1.65     7.04    120.33    21.10
+min       0.00    11.10      0.01     3.51
+25%       1.47    24.70      0.01    77.24
+50%       2.87    28.50      0.02    93.35
+75%       5.00    33.50      0.87   105.48
+max       5.00    68.90   1090.00   143.35
+=========== DONE  01b_impute.py  in 0 min 27 s ===========
+
+=========== 21:25:11  START  02_descriptives.py ===========
+(5547, 36)
+               Variable                 Level                 Overall         No hypertension            Hypertension p.value
+                      N                                          5547                    2487                    3060        
+         age, mean (SD)                                   54.2 (16.9)             47.0 (17.0)             60.1 (14.4)  <0.001
+         bmi, mean (SD)                                    29.7 (7.0)              28.0 (6.5)              31.1 (7.2)  <0.001
+         pir, mean (SD)                                     3.0 (1.6)               3.0 (1.7)               2.9 (1.6)   0.001
+        egfr, mean (SD)                                   90.7 (21.1)             97.7 (19.2)             85.0 (20.8)  <0.001
+         sbp, mean (SD)                                  122.9 (18.0)             111.5 (9.6)            132.1 (18.0)  <0.001
+         dbp, mean (SD)                                   74.8 (11.0)              69.2 (6.7)             79.3 (11.7)  <0.001
+     sbp_adj, mean (SD)                                  126.1 (19.8)             111.5 (9.6)            137.9 (18.0)  <0.001
+     lead, median [IQR]                             0.76 [0.49, 1.18]       0.66 [0.43, 1.03]       0.84 [0.55, 1.26]  <0.001
+  cadmium, median [IQR]                             0.27 [0.17, 0.46]       0.25 [0.16, 0.41]       0.29 [0.18, 0.50]  <0.001
+  mercury, median [IQR]                             0.56 [0.23, 1.33]       0.57 [0.23, 1.35]       0.55 [0.23, 1.33]   0.894
+ selenium, median [IQR]                       177.80 [164.40, 193.20] 177.10 [164.25, 192.50] 178.20 [164.60, 193.72]   0.269
+manganese, median [IQR]                            8.79 [7.11, 10.99]      8.77 [7.12, 10.99]      8.82 [7.09, 10.99]   0.839
+ cotinine, median [IQR]                             0.02 [0.01, 0.87]       0.01 [0.01, 0.50]       0.02 [0.01, 1.10]   0.282
+       age_group, n (%)                 20-39             1354 (24.4)             1002 (40.3)              352 (11.5)  <0.001
+                                        40-59             1622 (29.2)              762 (30.6)              860 (28.1)        
+                                        60-80             2571 (46.3)              723 (29.1)             1848 (60.4)        
+             sex, n (%)                  Male             2518 (45.4)             1034 (41.6)             1484 (48.5)  <0.001
+                                       Female             3029 (54.6)             1453 (58.4)             1576 (51.5)        
+            race, n (%)              NH White             3322 (59.9)             1486 (59.8)             1836 (60.0)  <0.001
+                                     NH Black              636 (11.5)               213 (8.6)              423 (13.8)        
+                             Mexican American               375 (6.8)               195 (7.8)               180 (5.9)        
+                               Other Hispanic              559 (10.1)              286 (11.5)               273 (8.9)        
+                                     NH Asian               305 (5.5)               152 (6.1)               153 (5.0)        
+                            Other/Multiracial               350 (6.3)               155 (6.2)               195 (6.4)        
+            educ, n (%) Less than high school              687 (12.4)               246 (9.9)              441 (14.4)  <0.001
+                              High school/GED             1155 (20.8)              453 (18.2)              702 (22.9)        
+                                 Some college             1691 (30.5)              744 (29.9)              947 (30.9)        
+                            College graduate+             2014 (36.3)             1044 (42.0)              970 (31.7)        
+           smoke, n (%)                 Never             3247 (58.5)             1601 (64.4)             1646 (53.8)  <0.001
+                                       Former             1483 (26.7)              539 (21.7)              944 (30.8)        
+                                      Current              817 (14.7)              347 (14.0)              470 (15.4)        
+         alcohol, n (%)                 Never               522 (9.4)               223 (9.0)               299 (9.8)  <0.001
+                             Not in past year              863 (15.6)              313 (12.6)              550 (18.0)        
+                                      Current             4162 (75.0)             1951 (78.4)             2211 (72.3)        
+      diabetes_f, n (%)                    No             4669 (84.2)             2301 (92.5)             2368 (77.4)  <0.001
+                                          Yes              878 (15.8)               186 (7.5)              692 (22.6)        
+        bp_med_f, n (%)                    No             3781 (68.2)            2487 (100.0)             1294 (42.3)  <0.001
+                                          Yes             1766 (31.8)                 0 (0.0)             1766 (57.7)        
+           Metal  Geo.mean     P25  Median     P75     P95     Max  Pct.below.LOD
+    Lead (ug/dL)     0.772   0.490   0.755   1.176   2.362  48.070          0.000
+  Cadmium (ug/L)     0.295   0.172   0.269   0.462   1.282   8.379          0.739
+  Mercury (ug/L)     0.584   0.230   0.560   1.330   4.284  42.490         18.010
+ Selenium (ug/L)   179.089 164.400 177.800 193.200 221.870 867.700          0.000
+Manganese (ug/L)     8.897   7.110   8.790  10.990  15.867  63.170          0.000
+age_group    sex    n  lead  cadmium  mercury  selenium  manganese
+    20-39   Male  615 0.608    0.181    0.515   182.408      8.397
+    20-39 Female  739 0.455    0.239    0.481   179.375     10.004
+    40-59   Male  723 0.818    0.251    0.652   181.588      8.594
+    40-59 Female  899 0.645    0.373    0.522   178.310      9.649
+    60-80   Male 1180 1.089    0.306    0.687   179.653      8.235
+    60-80 Female 1391 0.923    0.371    0.605   176.243      8.850
+           lead  cadmium  mercury  selenium  manganese
+lead       1.00     0.35     0.19     -0.03      -0.10
+cadmium    0.35     1.00     0.01     -0.09       0.09
+mercury    0.19     0.01     1.00      0.14      -0.01
+selenium  -0.03    -0.09     0.14      1.00       0.01
+manganese -0.10     0.09    -0.01      0.01       1.00
+{'lead': np.float64(0.44), 'cadmium': np.float64(0.28), 'mercury': np.float64(0.08), 'selenium': np.float64(-0.08), 'manganese': np.float64(-0.1)}
+=========== DONE  02_descriptives.py  in 0 min 2 s ===========
+
+=========== 21:25:13  START  03_linear_and_penalized.py ===========
+    Metal     P25     P75  Fold.change.P75.vs.P25
+     lead   0.490   1.176                    2.40
+  cadmium   0.172   0.462                    2.69
+  mercury   0.230   1.330                    5.78
+ selenium 164.400 193.200                    1.18
+manganese   7.110  10.990                    1.55
+    Metal          Pooled.MI  Pooled.p        Imputation1      Complete.case       Without.eGFR    Uncorrected.SBP
+     lead  1.73 (0.99, 2.47)  0.000005  1.75 (1.01, 2.49)  1.41 (0.58, 2.23)  1.74 (1.01, 2.48)  1.71 (1.01, 2.40)
+  cadmium 0.23 (-0.62, 1.08)  0.599000 0.22 (-0.63, 1.06) 0.24 (-0.72, 1.20) 0.21 (-0.64, 1.05) 0.30 (-0.51, 1.10)
+  mercury 0.17 (-0.60, 0.93)  0.670000 0.19 (-0.57, 0.96) 0.44 (-0.39, 1.28) 0.20 (-0.56, 0.96) 0.11 (-0.62, 0.83)
+ selenium 0.53 (-0.01, 1.07)  0.055800 0.54 (-0.00, 1.08) 0.40 (-0.20, 1.00)  0.54 (0.00, 1.08) 0.42 (-0.09, 0.93)
+manganese  0.63 (0.01, 1.25)  0.046100 0.61 (-0.01, 1.23) 0.23 (-0.47, 0.93) 0.61 (-0.01, 1.23)  0.71 (0.12, 1.29)
+candidate terms: 15  always-in columns (incl. intercept): 26
+number of extra terms chosen:
+        exhaustive  forward  backward
+Cp              8        8         8
+BIC             4        4         4
+AdjR2           8        8         8
+Cp ['q_cadmium:age10', 'q_selenium:age10', 'q_lead:female', 'q_cadmium:female', 'q_manganese:female', 'I(q_lead ** 2)', 'I(q_cadmium ** 2)', 'I(q_selenium ** 2)']
+BIC ['q_lead:female', 'I(q_lead ** 2)', 'I(q_cadmium ** 2)', 'I(q_selenium ** 2)']
+AdjR2 ['q_cadmium:age10', 'q_selenium:age10', 'q_lead:female', 'q_cadmium:female', 'q_manganese:female', 'I(q_lead ** 2)', 'I(q_cadmium ** 2)', 'I(q_selenium ** 2)']
+elastic net alpha: 0.6
+               Term  OLS.full  Ridge.min  Lasso.min  Lasso.1se  ElasticNet.min
+             q_lead     0.150      0.735      0.495      1.751           0.605
+          q_cadmium    -0.673     -0.529     -0.489      0.215          -0.490
+          q_mercury     0.213      0.141      0.214      0.192           0.216
+         q_selenium     0.926      0.840      0.917      0.538           0.900
+        q_manganese     1.216      1.028      1.020      0.610           1.005
+       q_lead:age10    -0.011      0.057      0.000      0.000           0.000
+    q_cadmium:age10     0.354      0.285      0.281      0.000           0.279
+    q_mercury:age10     0.013      0.009     -0.000      0.000           0.000
+   q_selenium:age10    -0.318     -0.233     -0.225      0.000          -0.218
+  q_manganese:age10     0.179      0.127      0.063      0.000           0.070
+      q_lead:female     2.133      1.340      1.741      0.000           1.580
+   q_cadmium:female     1.033      0.916      0.730      0.000           0.770
+   q_mercury:female     0.141      0.203      0.000      0.000           0.000
+  q_selenium:female     0.259      0.110      0.000      0.000           0.000
+ q_manganese:female    -1.073     -0.724     -0.650      0.000          -0.635
+     I(q_lead ** 2)     0.830      0.476      0.593      0.000           0.541
+  I(q_cadmium ** 2)     0.940      0.663      0.832      0.000           0.772
+  I(q_mercury ** 2)    -0.435     -0.288     -0.090      0.000          -0.112
+ I(q_selenium ** 2)    -0.261     -0.171     -0.193      0.000          -0.180
+I(q_manganese ** 2)     0.061     -0.004     -0.000      0.000          -0.000
+lasso (min) selects: ['q_cadmium:age10', 'q_selenium:age10', 'q_manganese:age10', 'q_lead:female', 'q_cadmium:female', 'q_manganese:female', 'I(q_lead ** 2)', 'I(q_cadmium ** 2)', 'I(q_mercury ** 2)', 'I(q_selenium ** 2)']
+lasso (1se) selects: []
+                                      Model  Test.MSE  Test.RMSE  Test.R2
+                      OLS: confounders only   308.060     17.552    0.202
+                            OLS: + 5 metals   306.911     17.519    0.205
+       OLS: + 5 metals + all 15 extra terms   305.155     17.469    0.210
+Best subset (BIC, 5 metals + 2 extra terms)   305.327     17.474    0.209
+                         Ridge (lambda.min)   304.965     17.463    0.210
+                         Lasso (lambda.min)   304.645     17.454    0.211
+                         Lasso (lambda.1se)   306.911     17.519    0.205
+                  Elastic net (alpha = 0.6)   304.678     17.455    0.211
+               Term  Selected.lambda.min  Selected.lambda.1se
+  I(q_cadmium ** 2)                   10                    5
+    q_cadmium:age10                   10                    0
+   q_selenium:age10                   10                    0
+  q_manganese:age10                   10                    0
+      q_lead:female                   10                    0
+   q_cadmium:female                   10                    0
+ q_manganese:female                   10                    0
+     I(q_lead ** 2)                   10                    0
+  I(q_mercury ** 2)                   10                    0
+ I(q_selenium ** 2)                   10                    0
+       q_lead:age10                    0                    0
+    q_mercury:age10                    0                    0
+   q_mercury:female                    0                    0
+  q_selenium:female                    0                    0
+I(q_manganese ** 2)                    0                    0
+=========== DONE  03_linear_and_penalized.py  in 0 min 5 s ===========
+
+=========== 21:25:19  START  04_gam.py ===========
+fitting main GAM ...
+lambdas: [  6812.921   1778.279 100000.      1778.279 100000.     26101.572]  AIC: 47354.5  pseudo R2: 0.247
+    Metal  edf  p.value.pygam  AIC.change.if.linear
+     lead 2.77        0.00133                  2.74
+  cadmium 3.12        0.00130                 20.34
+  mercury 1.32        0.95900                 -0.09
+ selenium 1.88        0.22100                  5.11
+manganese 1.13        0.12600                 -0.10
+    Metal     P25     P75 SBP.diff.P75.vs.P25     P10     P90 SBP.diff.P90.vs.P10
+     lead   0.490   1.176   1.60 (0.85, 2.35)   0.339   1.740   3.02 (1.63, 4.41)
+  cadmium   0.172   0.462 -0.32 (-1.34, 0.69)   0.118   0.853  0.08 (-1.68, 1.84)
+  mercury   0.230   1.330  0.20 (-0.57, 0.96)   0.120   2.684  0.31 (-1.03, 1.66)
+ selenium 164.400 193.200   0.76 (0.20, 1.33) 152.600 209.300   1.45 (0.36, 2.54)
+manganese   7.110  10.990   0.63 (0.01, 1.25)   5.820  13.674   1.23 (0.02, 2.45)
+    Metal  AIC.main  AIC.by.sex  p.approx  AIC.change
+     lead  47354.45    47339.11  0.000055      -15.35
+  cadmium  47354.45    47349.00  0.008600       -5.45
+  mercury  47354.45    47355.26  0.243000        0.80
+ selenium  47354.45    47356.39  0.782000        1.93
+manganese  47354.45    47351.65  0.033200       -2.80
+    Metal  edf  AIC.change
+     lead 1.14        2.38
+  cadmium 2.39       -0.48
+  mercury 1.23        2.93
+ selenium 1.17       -1.93
+manganese 1.41       -0.20
+imputation 1 refitted
+imputation 2 refitted
+imputation 3 refitted
+imputation 4 refitted
+imputation 5 refitted
+imputation 6 refitted
+imputation 7 refitted
+imputation 8 refitted
+imputation 9 refitted
+imputation 10 refitted
+    Metal  edf_min  edf_max  p_min  p_max
+     lead    2.773    2.775  0.001  0.002
+  cadmium    3.116    3.120  0.001  0.002
+  mercury    1.322    1.326  0.956  0.967
+ selenium    1.878    1.881  0.216  0.262
+manganese    1.134    1.136  0.115  0.127
+=========== DONE  04_gam.py  in 2 min 54 s ===========
+
+=========== 21:28:12  START  05_classification.py ===========
+htn130
+1.0    3060
+0.0    2487
+Name: count, dtype: int64 htn140
+0.0    3282
+1.0    2265
+Name: count, dtype: int64
+    Metal           OR.per.IQR  p.value            OR.htn140  p.htn140
+     lead 1.037 (0.940, 1.144)  0.46900 1.045 (0.941, 1.160)    0.4080
+  cadmium 1.041 (0.929, 1.166)  0.49000 1.031 (0.915, 1.162)    0.6140
+  mercury 0.972 (0.879, 1.075)  0.58200 0.979 (0.881, 1.089)    0.6980
+ selenium 1.122 (1.044, 1.206)  0.00181 1.094 (1.017, 1.178)    0.0161
+manganese 1.098 (1.010, 1.193)  0.02820 1.028 (0.943, 1.121)    0.5340
+prevalence train/test: 0.547 0.569
+            Predictors     Method  Accuracy  Sensitivity  Specificity   AUC     k
+      Confounders only   Logistic     0.711        0.791        0.607 0.768   NaN
+      Confounders only        LDA     0.712        0.799        0.598 0.767   NaN
+      Confounders only        QDA     0.693        0.693        0.695 0.744   NaN
+      Confounders only NaiveBayes     0.689        0.688        0.690 0.747   NaN
+      Confounders only        KNN     0.703        0.772        0.613 0.742 101.0
+Confounders + 5 metals   Logistic     0.711        0.786        0.613 0.768   NaN
+Confounders + 5 metals        LDA     0.709        0.791        0.600 0.767   NaN
+Confounders + 5 metals        QDA     0.683        0.678        0.690 0.741   NaN
+Confounders + 5 metals NaiveBayes     0.683        0.693        0.669 0.744   NaN
+Confounders + 5 metals        KNN     0.697        0.764        0.609 0.738 101.0
+    Method  AUC.confounders  AUC.with.metals  Change
+  Logistic            0.768            0.768   0.000
+       LDA            0.767            0.767   0.000
+       QDA            0.744            0.741  -0.003
+NaiveBayes            0.747            0.744  -0.003
+       KNN            0.742            0.738  -0.004
+=========== DONE  05_classification.py  in 0 min 6 s ===========
+
+=========== 21:28:18  START  06_survey_weighted.py ===========
+design: 8727 people with phlebotomy weight, 30 PSUs, 15 strata, df = 15
+                  Measure                   Estimate Unweighted
+     Geometric mean, lead       0.710 (0.683, 0.738)      0.772
+  Geometric mean, cadmium       0.268 (0.257, 0.279)      0.295
+  Geometric mean, mercury       0.556 (0.503, 0.614)      0.584
+ Geometric mean, selenium 178.899 (177.082, 180.734)    179.089
+Geometric mean, manganese       8.992 (8.867, 9.119)      8.897
+ Hypertension (130/80), %          48.9 (46.8, 50.9)       55.2
+ Hypertension (140/90), %          33.6 (31.2, 36.0)       40.8
+      On BP medication, %          25.3 (23.7, 26.9)       31.8
+     Mean SBP (corrected)       123.7 (122.8, 124.5)      126.1
+                   Group   SBP.per.IQR.lead  p.value
+                     Men 0.52 (-0.77, 1.81) 0.403000
+                   Women  3.21 (2.26, 4.16) 0.000003
+Difference (women - men)  2.69 (1.17, 4.21) 0.001820
+    Metal     SBP.unweighted       SBP.weighted  p.weighted.SBP        OR.unweighted          OR.weighted  p.weighted.OR
+     lead  1.73 (0.99, 2.47)  1.84 (1.02, 2.66)        0.000249 1.037 (0.940, 1.144) 1.004 (0.900, 1.121)         0.9320
+  cadmium 0.23 (-0.62, 1.08) 0.46 (-0.41, 1.34)        0.273000 1.041 (0.929, 1.166) 1.045 (0.917, 1.191)         0.4820
+  mercury 0.17 (-0.60, 0.93) 0.34 (-0.39, 1.08)        0.333000 0.972 (0.879, 1.075) 0.948 (0.798, 1.125)         0.5150
+ selenium 0.53 (-0.01, 1.07) 0.47 (-0.17, 1.11)        0.136000 1.122 (1.044, 1.206) 1.142 (1.045, 1.248)         0.0062
+manganese  0.63 (0.01, 1.25) 0.45 (-0.26, 1.16)        0.196000 1.098 (1.010, 1.193) 1.063 (0.936, 1.208)         0.3240
+=========== DONE  06_survey_weighted.py  in 0 min 2 s ===========
+
+=========== 21:28:21  START  07_tree_ensembles.py ===========
+RF mtry: {'Confounders only': 6, 'Confounders + 5 metals': 11}
+XGBoost: {'Confounders only': {'depth': 2.0, 'nrounds': 355.0, 'cv_error': 17.20835564908249}, 'Confounders + 5 metals': {'depth': 2.0, 'nrounds': 447.0, 'cv_error': 17.1225805514002}}
+        Model             Predictors                           Tuning  Test.MSE  Test.RMSE  Test.R2
+          OLS       Confounders only                                     308.06     17.552    0.202
+Random forest       Confounders only              mtry = 6, 500 trees    299.33     17.301    0.225
+      XGBoost       Confounders only depth = 2, 355 trees, eta = 0.02    300.16     17.325    0.223
+          OLS Confounders + 5 metals                                     306.91     17.519    0.205
+Random forest Confounders + 5 metals             mtry = 11, 500 trees    302.97     17.406    0.215
+      XGBoost Confounders + 5 metals depth = 2, 447 trees, eta = 0.02    298.49     17.277    0.227
+   Variable  RF.perm.IncMSE.pct.test  XGB.mean.abs.SHAP.mmHg  RF.rank  XGB.rank
+        age                    39.62                   6.538        1         1
+     female                     5.03                   1.784        2         2
+     q_lead                     2.32                   1.231        4         3
+        bmi                     2.37                   1.020        3         4
+       race                     2.17                   1.009        5         5
+        pir                     0.55                   0.894        7         6
+  q_cadmium                     0.31                   0.565        9         7
+       educ                     0.11                   0.554       11         8
+       egfr                     1.19                   0.509        6         9
+ q_selenium                    -0.12                   0.314       13        10
+   diabetes                     0.42                   0.261        8        11
+  q_mercury                    -0.44                   0.227       16        12
+q_manganese                    -0.21                   0.191       14        13
+ln_cotinine                     0.15                   0.130       10        14
+    alcohol                    -0.01                   0.060       12        15
+      smoke                    -0.26                   0.030       15        16
+    Metal  Linear.OLS  Random.forest  XGBoost  RF.range.P5.P95  XGB.range.P5.P95
+     Lead        1.67           2.12     2.05             3.69              3.46
+  Cadmium        0.50           0.75     1.12             1.44              1.54
+  Mercury        0.49           0.61     0.57             0.93              0.73
+ Selenium        0.54           0.38     0.14             1.69              3.01
+Manganese        0.49           0.32     0.22             1.15              0.86
+  Curve Group         Model  IQR.effect.mmHg
+   Lead   Men Random forest             1.68
+   Lead Women Random forest             2.42
+   Lead   Men       XGBoost             2.01
+   Lead Women       XGBoost             2.08
+Cadmium 20-39 Random forest             0.98
+Cadmium 40-59 Random forest             0.38
+Cadmium   60+ Random forest             0.90
+Cadmium 20-39       XGBoost             1.09
+Cadmium 40-59       XGBoost             1.04
+Cadmium   60+       XGBoost             1.18
+        Model             Predictors  Accuracy  Sensitivity  Specificity   AUC
+     Logistic       Confounders only     0.711        0.791        0.607 0.768
+Random forest       Confounders only     0.707        0.781        0.609 0.747
+      XGBoost       Confounders only     0.707        0.800        0.584 0.766
+     Logistic Confounders + 5 metals     0.711        0.786        0.613 0.768
+Random forest Confounders + 5 metals     0.712        0.805        0.590 0.753
+      XGBoost Confounders + 5 metals     0.706        0.805        0.575 0.765
+CV done: sbp_adj Linear
+CV done: sbp_adj Random forest
+CV done: sbp_adj XGBoost
+CV done: htn130 Linear
+CV done: htn130 Random forest
+CV done: htn130 XGBoost
+           Outcome         Model  Without_metals  With_metals  Gain_mean  Gain_SD Folds_improved
+         SBP (R^2)           OLS          0.2305       0.2334     0.0030   0.0032          12/15
+         SBP (R^2) Random forest          0.2407       0.2469     0.0061   0.0090          12/15
+         SBP (R^2)       XGBoost          0.2428       0.2487     0.0060   0.0056          12/15
+Hypertension (AUC)      Logistic          0.7716       0.7718     0.0003   0.0017          10/15
+Hypertension (AUC) Random forest          0.7421       0.7588     0.0167   0.0059          15/15
+Hypertension (AUC)       XGBoost          0.7692       0.7696     0.0004   0.0028           9/15
+=========== DONE  07_tree_ensembles.py  in 3 min 39 s ===========
+
+=========== 21:31:59  START  08_mixtures.py ===========
+                       Outcome                       Sample    n             Estimate  p.value
+       SBP (mmHg per quartile)           All (imputation 1) 5547    1.88 (0.94, 2.81) 0.000083
+       SBP (mmHg per quartile) All (pooled, 10 imputations) 5547    1.86 (0.93, 2.80) 0.000097
+       SBP (mmHg per quartile)                        Women 3029    2.46 (1.21, 3.72) 0.000121
+       SBP (mmHg per quartile)                          Men 2518   1.22 (-0.15, 2.59) 0.082000
+Hypertension (OR per quartile)           All (imputation 1) 5547 1.219 (1.076, 1.380) 0.001850
+Hypertension (OR per quartile) All (pooled, 10 imputations) 5547 1.218 (1.076, 1.380) 0.001880
+Sample     Metal  Beta.per.quartile Direction  Weight.within.direction
+   All      Lead              0.970  positive                    0.491
+   All   Cadmium             -0.098  negative                    1.000
+   All   Mercury              0.169  positive                    0.085
+   All  Selenium              0.514  positive                    0.260
+   All Manganese              0.324  positive                    0.164
+ Women      Lead              0.814  positive                    0.331
+ Women   Cadmium              0.127  positive                    0.052
+ Women   Mercury              0.229  positive                    0.093
+ Women  Selenium              0.862  positive                    0.350
+ Women Manganese              0.429  positive                    0.174
+   Men      Lead              0.737  positive                    0.463
+   Men   Cadmium             -0.319  negative                    0.853
+   Men   Mercury             -0.048  negative                    0.129
+   Men  Selenium             -0.007  negative                    0.018
+   Men Manganese              0.856  positive                    0.537
+            Term  Estimate  Bootstrap.SE  p.value
+   psi1 (linear)    -1.742         1.655   0.2930
+psi2 (quadratic)     1.218         0.538   0.0236
+=========== DONE  08_mixtures.py  in 0 min 24 s ===========
+
+=========== 21:32:23  START  08b_bkmr.py pilot ===========
+n = 5547, covariate columns = 21, knots = 100, chains = 1, warm-up = 150, draws = 150
+  0%|          | 0/300 [00:00<?, ?it/s]warmup:   5%|▌         | 15/300 [00:04<01:20,  3.56it/s, 15 steps of size 4.52e-01. acc. prob=0.78]warmup:  10%|█         | 30/300 [00:06<00:52,  5.16it/s, 15 steps of size 2.70e-01. acc. prob=0.81]warmup:  15%|█▌        | 45/300 [00:10<00:58,  4.38it/s, 15 steps of size 3.91e-01. acc. prob=0.82]warmup:  20%|██        | 60/300 [00:13<00:55,  4.36it/s, 7 steps of size 2.54e-01. acc. prob=0.82] warmup:  25%|██▌       | 75/300 [00:15<00:43,  5.12it/s, 7 steps of size 4.15e-01. acc. prob=0.83]warmup:  30%|███       | 90/300 [00:17<00:36,  5.78it/s, 7 steps of size 5.04e-01. acc. prob=0.83]warmup:  35%|███▌      | 105/300 [00:20<00:33,  5.78it/s, 7 steps of size 7.46e-01. acc. prob=0.83]warmup:  40%|████      | 120/300 [00:23<00:31,  5.64it/s, 3 steps of size 2.82e-01. acc. prob=0.83]warmup:  45%|████▌     | 135/300 [00:24<00:25,  6.44it/s, 7 steps of size 1.24e+00. acc. prob=0.83]warmup:  50%|█████     | 150/300 [00:26<00:22,  6.56it/s, 7 steps of size 6.93e-01. acc. prob=0.83]sample:  55%|█████▌    | 165/300 [00:29<00:20,  6.55it/s, 7 steps of size 6.93e-01. acc. prob=0.91]sample:  60%|██████    | 180/300 [00:31<00:18,  6.54it/s, 3 steps of size 6.93e-01. acc. prob=0.92]sample:  65%|██████▌   | 195/300 [00:32<00:13,  8.05it/s, 7 steps of size 6.93e-01. acc. prob=0.91]sample:  70%|███████   | 210/300 [00:34<00:11,  7.68it/s, 7 steps of size 6.93e-01. acc. prob=0.91]sample:  75%|███████▌  | 225/300 [00:36<00:10,  7.21it/s, 7 steps of size 6.93e-01. acc. prob=0.91]sample:  80%|████████  | 240/300 [00:39<00:09,  6.63it/s, 7 steps of size 6.93e-01. acc. prob=0.90]sample:  85%|████████▌ | 255/300 [00:41<00:06,  6.66it/s, 3 steps of size 6.93e-01. acc. prob=0.91]sample:  90%|█████████ | 270/300 [00:43<00:04,  7.37it/s, 7 steps of size 6.93e-01. acc. prob=0.91]sample:  95%|█████████▌| 285/300 [00:45<00:02,  7.00it/s, 7 steps of size 6.93e-01. acc. prob=0.91]sample: 100%|██████████| 300/300 [00:46<00:00,  8.57it/s, 7 steps of size 6.93e-01. acc. prob=0.91]sample: 100%|██████████| 300/300 [00:46<00:00,  6.44it/s, 7 steps of size 6.93e-01. acc. prob=0.91]
+MCMC time: 0.8 min
+draws saved to bkmr_pilot_samples.npz
+
+parameter      mean     sd   n_eff   r_hat
+sigma        0.8692 0.0078     209   0.995
+tau          0.1262 0.1230     124   0.999
+r[lead     ]   0.233  0.124     155   0.999
+r[cadmium  ]   0.233  0.177     131   0.994
+r[mercury  ]   1.582  1.844     140   0.997
+r[selenium ]   1.589  2.019     151   0.998
+r[manganese]   1.700  1.729     216   1.003
+    Metal  PIP
+     Lead 1.00
+  Cadmium 1.00
+  Mercury 0.00
+ Selenium 0.02
+Manganese 0.00
+
+Pilot done. Healthy if tau is clearly above 0 and moves, r_hat is not reported as nan, and the PIPs differ between metals. Then run the full version.
+=========== DONE  08b_bkmr.py pilot  in 0 min 55 s ===========
+
+=========== 21:33:19  START  08b_bkmr.py ===========
+n = 5547, covariate columns = 21, knots = 100, chains = 2, warm-up = 1000, draws = 1000
+  0%|          | 0/2000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/2000 [00:00<?, ?it/s]
+  0%|          | 0/2000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/2000 [00:00<?, ?it/s][ARunning chain 0:   0%|          | 0/2000 [00:01<?, ?it/s]
+Running chain 1:   0%|          | 0/2000 [00:01<?, ?it/s][A
+Running chain 1:   5%|▌         | 100/2000 [00:24<07:19,  4.32it/s][ARunning chain 0:   5%|▌         | 100/2000 [00:24<07:20,  4.31it/s]
+Running chain 1:  10%|█         | 200/2000 [00:45<06:36,  4.54it/s][ARunning chain 0:  10%|█         | 200/2000 [00:48<07:01,  4.27it/s]
+Running chain 1:  15%|█▌        | 300/2000 [01:06<06:03,  4.67it/s][ARunning chain 0:  15%|█▌        | 300/2000 [01:08<06:16,  4.52it/s]
+Running chain 1:  20%|██        | 400/2000 [01:25<05:27,  4.88it/s][ARunning chain 0:  20%|██        | 400/2000 [01:26<05:29,  4.86it/s]
+Running chain 1:  25%|██▌       | 500/2000 [01:43<04:52,  5.13it/s][ARunning chain 0:  25%|██▌       | 500/2000 [01:44<04:51,  5.15it/s]
+Running chain 1:  30%|███       | 600/2000 [01:59<04:18,  5.41it/s][ARunning chain 0:  30%|███       | 600/2000 [02:02<04:25,  5.27it/s]
+Running chain 1:  35%|███▌      | 700/2000 [02:16<03:53,  5.57it/s][ARunning chain 0:  35%|███▌      | 700/2000 [02:20<04:02,  5.35it/s]
+Running chain 1:  40%|████      | 800/2000 [02:33<03:31,  5.66it/s][ARunning chain 0:  40%|████      | 800/2000 [02:36<03:34,  5.59it/s]
+Running chain 1:  45%|████▌     | 900/2000 [02:50<03:10,  5.76it/s][ARunning chain 0:  45%|████▌     | 900/2000 [02:53<03:13,  5.70it/s]
+Running chain 1:  50%|█████     | 1000/2000 [03:08<02:55,  5.70it/s][ARunning chain 0:  50%|█████     | 1000/2000 [03:13<03:02,  5.48it/s]
+Running chain 1:  55%|█████▌    | 1100/2000 [03:25<02:37,  5.71it/s][ARunning chain 0:  55%|█████▌    | 1100/2000 [03:32<02:46,  5.41it/s]
+Running chain 1:  60%|██████    | 1200/2000 [03:42<02:19,  5.75it/s][ARunning chain 0:  60%|██████    | 1200/2000 [03:50<02:27,  5.42it/s]
+Running chain 1:  65%|██████▌   | 1300/2000 [04:00<02:03,  5.68it/s][ARunning chain 0:  65%|██████▌   | 1300/2000 [04:10<02:11,  5.34it/s]
+Running chain 1:  70%|███████   | 1400/2000 [04:18<01:45,  5.71it/s][ARunning chain 0:  70%|███████   | 1400/2000 [04:27<01:50,  5.43it/s]
+Running chain 1:  75%|███████▌  | 1500/2000 [04:35<01:27,  5.70it/s][ARunning chain 0:  75%|███████▌  | 1500/2000 [04:46<01:32,  5.39it/s]
+Running chain 1:  80%|████████  | 1600/2000 [04:53<01:09,  5.74it/s][ARunning chain 0:  80%|████████  | 1600/2000 [05:04<01:13,  5.45it/s]
+Running chain 1:  85%|████████▌ | 1700/2000 [05:11<00:53,  5.62it/s][ARunning chain 0:  85%|████████▌ | 1700/2000 [05:24<00:56,  5.33it/s]
+Running chain 1:  90%|█████████ | 1800/2000 [05:28<00:35,  5.71it/s][ARunning chain 0:  90%|█████████ | 1800/2000 [05:42<00:37,  5.37it/s]
+Running chain 1:  95%|█████████▌| 1900/2000 [05:46<00:17,  5.62it/s][ARunning chain 0:  95%|█████████▌| 1900/2000 [06:00<00:18,  5.40it/s]
+Running chain 1: 100%|██████████| 2000/2000 [06:03<00:00,  5.79it/s][ARunning chain 1: 100%|██████████| 2000/2000 [06:03<00:00,  5.51it/s]
+Running chain 0: 100%|██████████| 2000/2000 [06:17<00:00,  5.60it/s]Running chain 0: 100%|██████████| 2000/2000 [06:17<00:00,  5.30it/s]
+MCMC time: 6.3 min
+draws saved to bkmr_samples.npz
+
+parameter      mean     sd   n_eff   r_hat
+sigma        0.8693 0.0084    2614   1.000
+tau          0.0981 0.0969    1462   1.000
+r[lead     ]   0.255  0.156    1873   0.999
+r[cadmium  ]   0.247  0.180    1275   1.000
+r[mercury  ]   1.622  2.284    1168   1.001
+r[selenium ]   1.745  2.229    1805   0.999
+r[manganese]   1.704  2.693    1332   1.000
+    Metal   PIP
+     Lead 1.000
+  Cadmium 1.000
+  Mercury 0.000
+ Selenium 0.013
+Manganese 0.000
+ quantile   est    sd  lower  upper
+      0.1 0.420 0.952 -1.565  2.138
+      0.2 0.274 0.684 -1.030  1.442
+      0.3 0.095 0.469 -0.784  1.004
+      0.4 0.047 0.246 -0.383  0.579
+      0.5 0.000 0.000  0.000  0.000
+      0.6 0.162 0.252 -0.317  0.727
+      0.7 0.718 0.521 -0.193  1.774
+      0.8 2.079 0.815  0.587  3.623
+      0.9 5.109 1.158  2.899  7.339
+ q.fixed     Metal    est    sd  lower  upper
+    0.25      Lead  0.942 0.793 -0.492  2.399
+    0.25   Cadmium -1.274 0.800 -2.951  0.346
+    0.25   Mercury  0.000 0.000  0.000  0.000
+    0.25  Selenium  0.002 0.029  0.000  0.000
+    0.25 Manganese  0.000 0.000  0.000  0.000
+    0.50      Lead  1.510 0.800 -0.111  3.082
+    0.50   Cadmium -1.385 0.833 -2.962  0.301
+    0.50   Mercury  0.000 0.000  0.000  0.000
+    0.50  Selenium  0.005 0.092  0.000  0.000
+    0.50 Manganese  0.000 0.000  0.000  0.000
+    0.75      Lead  2.363 0.963  0.485  4.358
+    0.75   Cadmium  0.143 0.868 -1.431  1.887
+    0.75   Mercury  0.000 0.000  0.000  0.000
+    0.75  Selenium  0.003 0.060  0.000  0.000
+    0.75 Manganese  0.000 0.000  0.000  0.000
+done
+=========== DONE  08b_bkmr.py  in 7 min 9 s ===========
+
+ALL DONE in 15 min

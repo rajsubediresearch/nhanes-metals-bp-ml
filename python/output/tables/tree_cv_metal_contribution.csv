@@ -1,0 +1,7 @@
+Outcome,Model,Without_metals,With_metals,Gain_mean,Gain_SD,Folds_improved
+SBP (R^2),OLS,0.2305,0.2334,0.003,0.0032,12/15
+SBP (R^2),Random forest,0.2407,0.2469,0.0061,0.009,12/15
+SBP (R^2),XGBoost,0.2428,0.2487,0.006,0.0056,12/15
+Hypertension (AUC),Logistic,0.7716,0.7718,0.0003,0.0017,10/15
+Hypertension (AUC),Random forest,0.7421,0.7588,0.0167,0.0059,15/15
+Hypertension (AUC),XGBoost,0.7692,0.7696,0.0004,0.0028,9/15
