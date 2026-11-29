@@ -257,7 +257,7 @@ em = []
 for (k, g), cur in list(pd_sex.items()) + list(pd_age.items()):
     em.append({"Curve": "Lead" if g in ("Men", "Women") else "Cadmium", "Group": g,
                "Model": "Random forest" if k == "rf" else "XGBoost",
-               "IQR.effect.mmHg": round(cur[i75] - cur[i25], 2)})
+               "IQR.effect.mmHg": round(float(cur[i75] - cur[i25]), 2)})
 em = pd.DataFrame(em)
 print(em.to_string(index=False))
 em.to_csv(TAB / "tree_pd_effect_modification.csv", index=False)

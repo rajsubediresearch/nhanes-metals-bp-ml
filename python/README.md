@@ -9,26 +9,28 @@ Everything (code, virtual environment, data, outputs) stays inside this `python/
 
 ## Setup (once)
 
-The virtual environment lives in `python/.venv` on the external drive. `uv` is used
-because it installs a matching Python version by itself; its download cache is also
-put on the drive, so the Mac's internal disk is not used.
+`uv` is used because it installs a matching Python version by itself. Everything is kept on the external drive (uv itself, the Python it downloads, its cache and the venv):
 
 ```bash
-# install uv (once per computer)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-cd /Volumes/fast/projects/NHANES_metals_BP_ML/python
-export UV_CACHE_DIR=/Volumes/fast/.uv-cache
-export UV_PYTHON_INSTALL_DIR=/Volumes/fast/.uv-python
+curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/Volumes/fast/.uv-bin UV_NO_MODIFY_PATH=1 sh
+source /Volumes/fast/projects/NHANES_metals_BP_ML/python/env.sh
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 uv pip install -r requirements.txt
 ```
 
-In later sessions only `cd` into the folder and `source .venv/bin/activate`.
+XGBoost needs the OpenMP library `libomp.dylib`. Instead of installing it with Homebrew, link the
+copy that ships inside scikit-learn into the drive's Python folder (redo this if `.venv` is recreated):
 
-If `import xgboost` fails with a message about `libomp.dylib`, install the OpenMP runtime
-once with Homebrew (`brew install libomp`) and try again.
+```bash
+ln -s "$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib" /Volumes/fast/.uv-python/cpython-3.12.16-macos-aarch64-none/lib/libomp.dylib
+python -c "import sklearn.ensemble, xgboost, pygam, numpyro; print('ok')"
+```
+
+In every new Terminal tab: `source /Volumes/fast/projects/NHANES_metals_BP_ML/python/env.sh`
+(sets the paths, moves into this folder and activates the venv). Run the heavier scripts with
+`nice -n 19 python ...` when another job is using the cores.
+
 In VS Code or Positron, pick `python/.venv/bin/python` as the interpreter.
 
 ## Run
